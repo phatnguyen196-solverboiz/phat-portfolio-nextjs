@@ -1,62 +1,67 @@
-# Portfolio của Phát · Next.js
+# Portfolio Next.js · Nguyễn Trọng Phát
 
-Website cá nhân nhiều trang bằng Next.js App Router, React, TypeScript và Tailwind CSS. Nội dung dự án bắt đầu từ portfolio JavaScript gốc của Phát. Hình ảnh minh họa thay cho ảnh chụp dự án khi chưa có tư liệu để công khai.
+Website cá nhân bằng Next.js giới thiệu hồ sơ và các dự án AI ứng dụng, dữ liệu, web và hệ thống nhúng ESP32. Giao diện dùng tiếng Anh.
 
-[Website trên Vercel](https://phat-portfolio-nextjs.vercel.app/) · [Repo JavaScript ban đầu](https://github.com/phatnguyen196-solverboiz/javascript-projects)
+- [Mở website trên Vercel](https://phat-portfolio-nextjs.vercel.app/)
+- [Xem mã nguồn bản React](https://github.com/phatnguyen196-solverboiz/phat-portfolio-react)
+
+![Trang chủ portfolio Next.js](docs/preview.webp)
+
+## Các trang trên bản triển khai
+
+| Trang | Nội dung và cách kiểm tra |
+| --- | --- |
+| [Trang chủ `/`](https://phat-portfolio-nextjs.vercel.app/) | Giới thiệu, **Featured Projects** và các repo GitHub công khai cập nhật gần đây. Mở **Command palette** bằng `Ctrl+K` hoặc `⌘K` để điều hướng. |
+| [About `/about`](https://phat-portfolio-nextjs.vercel.app/about) | Học vấn, kinh nghiệm, kỹ năng, liên hệ và nút **Download AI Engineer CV**. |
+| [Projects `/projects`](https://phat-portfolio-nextjs.vercel.app/projects) | Tìm theo từ khóa, lọc theo công nghệ và xem số kết quả của mỗi tag. Biểu mẫu GET dùng được khi tắt JavaScript. |
+| [Lọc `tag=web` và tìm `q=clause`](https://phat-portfolio-nextjs.vercel.app/projects?tag=web&q=clause) | Danh mục hiển thị **Clause Atlas**. Mở dự án rồi chọn **Back to projects** để trở về đúng bộ lọc. |
+| [Case study Clause Atlas](https://phat-portfolio-nextjs.vercel.app/projects/clause-atlas) | Bài chi tiết có mục lục, liên kết mã nguồn và dự án liên quan. |
+| [Lab `/lab`](https://phat-portfolio-nextjs.vercel.app/lab) | Mô phỏng con lắc phi tuyến bằng RK2 midpoint và đồ thị góc theo thời gian bằng SVG. |
+| [Slug không tồn tại](https://phat-portfolio-nextjs.vercel.app/projects/unknown-slug-test) | Dùng thẻ **Network** để kiểm tra HTTP 404. Nút **View Projects** dẫn về danh mục. |
+
+## Công nghệ và cách dựng trang
+
+- Next.js 16.4 App Router, React 19, TypeScript 5.9 và Tailwind CSS 4. Danh mục đọc `searchParams` trên server. Bài dự án được tạo sẵn bằng `generateStaticParams` và có metadata riêng qua `generateMetadata`.
+- Trang chủ lấy các repo công khai từ GitHub API phía server, đặt `revalidate` 3.600 giây và hiển thị liên kết GitHub khi API không trả dữ liệu.
+- Client Components xử lý tìm kiếm khi điều hướng, giữ bộ lọc khi quay lại danh mục, đổi theme, mở bảng lệnh và chạy mô phỏng trong Lab. Button và Card được lưu trong `components/ui/` theo cấu trúc shadcn/ui. Hình minh họa dùng `next/image`.
 
 ## Chạy trên máy
 
-Dùng Node.js 24 và npm.
+Yêu cầu Node.js 24 và npm.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Mở `http://localhost:3000`. Để kiểm tra bản production, chạy lần lượt:
+Mở [http://localhost:3000](http://localhost:3000). Để xem bản production trên máy, chạy `npm run build` rồi `npm start`.
+
+## Kiểm thử và CI
 
 ```bash
 npm run lint
 npm run typecheck
 npm test
 npm run build
-npm start
+npx playwright install chromium
+npm run test:e2e
 ```
 
-Để chạy kiểm thử trình duyệt sau khi build, dùng `npx playwright install chromium` một lần rồi chạy `npm run test:e2e`. Playwright tự mở và đóng server production trên cổng 4175. Workflow CI chạy lint, TypeScript, unit test, build và kiểm thử Chromium trên các pull request và các lần push vào `main`.
+Unit test chạy bằng Node.js Test Runner để kiểm tra chuẩn hóa từ khóa, lọc danh mục và URL. Playwright tự mở và đóng bản production trên cổng `4175`. Bộ kiểm thử trình duyệt bao gồm giữ bộ lọc khi xem chi tiết, tìm kiếm trên mạng chậm, thao tác bàn phím, form khi tắt JavaScript, theme và HTTP 404.
 
-## Sơ đồ route
+GitHub Actions chạy lint, kiểm tra kiểu, unit test, build và kiểm thử Chromium khi mở pull request hoặc push vào `main`.
 
-```text
-/                       Giới thiệu ngắn, dự án nổi bật, liên hệ
-├── /about              Tiểu sử, kỹ năng, liên hệ
-└── /projects           Danh sách có tìm kiếm và lọc
-    └── /projects/[slug] Bài chi tiết riêng cho từng dự án
-```
+## Cấu trúc mã nguồn
 
-`app/layout.tsx` đặt ngôn ngữ, metadata, điều hướng và footer. Trang chủ, Giới thiệu và các slug có sẵn được tạo khi build. `/projects` đọc `searchParams` phía server để đường dẫn `/projects?tag=web` hoặc `/projects?q=nhiet+do` có thể mở, tải lại và chia sẻ. Bài chi tiết dùng `generateStaticParams`, `generateMetadata`, `next/image` và trả HTTP 404 cho slug không tồn tại. JavaScript phía trình duyệt dành cho các hành vi Next.js như điều hướng và nút đổi theme. Button và Card được lưu trong `components/ui/` theo cấu trúc shadcn/ui, với Radix Slot và CSS riêng của portfolio. `app/robots.ts` và `app/sitemap.ts` khai báo các URL công khai cho công cụ tìm kiếm.
+| Đường dẫn | Vai trò |
+| --- | --- |
+| `app/` | Layout, các trang About, Projects, Lab, trang 404, sitemap và robots. |
+| `components/` | Điều hướng, thẻ dự án, bộ lọc, bảng lệnh, theme, GitHub và mô phỏng. |
+| `lib/content.ts` | Hồ sơ, kỹ năng, thông tin liên hệ và dữ liệu dự án. `featured: true` đưa dự án lên trang chủ. |
+| `lib/project-filters.ts`, `lib/project-search.ts` | Tìm kiếm không dấu, đếm kết quả theo tag và chuẩn hóa URL. |
+| `public/` | Hình minh họa, favicon và CV dạng PDF. |
+| `tests/`, `.github/workflows/ci.yml` | Unit test, kiểm thử trình duyệt và cấu hình CI. |
 
-## Cập nhật nội dung
+## Triển khai
 
-Font Geist được phục vụ từ chính website, gồm bộ ký tự tiếng Việt. Có thể đổi màu sáng/tối trong `app/site.css`. Tìm kiếm hỗ trợ tiếng Việt không dấu. Khi người xem mở một bài từ danh mục, nút quay lại khôi phục tag và từ khóa trong URL. Mỗi bài có mục lục dẫn tới từng phần và gợi ý dự án dựa trên tag chung.
-
-Danh sách tag được tạo từ dữ liệu dự án. Con số bên mỗi tag cho biết có bao nhiêu dự án khớp từ khóa nếu chọn tag đó. Khi tắt JavaScript, biểu mẫu tìm kiếm gửi GET tới server, các liên kết lọc vẫn mở được và giao diện tự dùng bảng màu của thiết bị.
-
-Sửa tên, tiểu sử, liên hệ, kỹ năng và danh mục trong `lib/content.ts`. Mỗi dự án có `slug` duy nhất và các mục nội dung trong `sections`. Đặt `featured: true` để hiện dự án ở trang chủ. Hình minh họa nằm trong `public/images/`. Dùng nội dung, ảnh và liên kết bạn có thể công khai khi deploy.
-
-## Deploy Vercel
-
-1. Trong Vercel, chọn **Add New → Project** rồi import repo `phatnguyen196-solverboiz/phat-portfolio-nextjs` từ tài khoản GitHub của Phát.
-2. Giữ **Framework Preset** là **Next.js** và để **Root Directory**, **Build Command** và **Output Directory** theo mặc định.
-3. Chọn **Deploy**. Website dùng được với tên miền Vercel của dự án mà không cần thêm biến môi trường. Nếu dùng tên miền tùy chỉnh, thêm `NEXT_PUBLIC_SITE_URL` với URL chính thức để link canonical và ảnh chia sẻ trỏ đúng tên miền rồi deploy lại.
-
-[Hướng dẫn Next.js trên Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
-
-## Kiểm tra nhanh trên production
-
-- Mở **View Source** ở `/` và kiểm tra tên Phát trong HTML ban đầu.
-- Mở `/projects?tag=web`, kiểm tra kết quả và nút Back sau khi chọn tag khác.
-- Tìm `nhiet do` và kiểm tra tìm thấy *Dashboard nhiệt độ*. Tìm một cụm không có kết quả và kiểm tra nút xóa bộ lọc.
-- Mở một bài dự án rồi kiểm tra tiêu đề tab và thẻ `og:image`. Mở `/projects/khong-ton-tai` và xem **Network** để xác nhận HTTP 404.
-- Đổi theme rồi tải lại. Kiểm tra thanh điều hướng, tìm kiếm và các link bằng bàn phím trên giao diện sáng lẫn tối.
-- Nếu dùng bài này để nộp, chạy Lighthouse trên URL production và ghi lại điểm SEO, Accessibility. Mục tiêu của BT4 là ít nhất 90 điểm cho từng mục.
+Import repo vào Vercel với preset **Next.js** và giữ mặc định cho thư mục gốc và lệnh build. Khi dùng tên miền riêng, đặt `NEXT_PUBLIC_SITE_URL` thành URL chính thức để canonical, sitemap và metadata chia sẻ dùng đúng tên miền.
