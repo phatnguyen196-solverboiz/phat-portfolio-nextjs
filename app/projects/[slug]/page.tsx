@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ExternalLinkIcon } from '@/components/icons';
 import { ProjectContextLink } from '@/components/project-context-link';
 import { Button } from '@/components/ui/button';
 import { profile, projects, tagLabels, type Project } from '@/lib/content';
@@ -72,7 +73,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <article className="shell section detail-article" aria-labelledby="detail-title">
       <header className="detail-intro">
         <ProjectContextLink className="project-action detail-back" href="/projects">Quay lại danh sách</ProjectContextLink>
-        <p className="project-category">{project.category}</p>
+        <div className="project-meta">
+          <p className="project-category">{project.category}</p>
+          <span className="project-year">{project.year}</span>
+        </div>
         <h1 id="detail-title">{project.title}</h1>
         <p>{project.description}</p>
         <ul className="tag-list" aria-label="Công nghệ">
@@ -103,13 +107,33 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </nav>
         )}
         <div className="detail-copy">
-          {sections.map(({ id, title, body }) => (
+          {project.highlights.length > 0 && (
+            <div className="detail-highlights">
+              <h2>Điểm nhấn & Kết quả đo lường</h2>
+              <ul>
+                {project.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {sections.map(({ id, title, body }, index) => (
             <section key={id} className="detail-section" id={id}>
-              <h2>{title}</h2>
+              <h2>
+                <span className="detail-step">{String(index + 1).padStart(2, '0')}</span>
+                {title}
+              </h2>
               <p>{body}</p>
             </section>
           ))}
-          {project.link && <Button asChild variant="secondary"><a href={project.link.url}>{project.link.label}</a></Button>}
+          {project.link && (
+            <Button asChild variant="secondary">
+              <a href={project.link.url} target="_blank" rel="noopener noreferrer">
+                {project.link.label}
+                <ExternalLinkIcon size={15} />
+              </a>
+            </Button>
+          )}
         </div>
       </div>
       {related.length > 0 && (

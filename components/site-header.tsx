@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { ThemeToggle } from '@/components/theme-toggle';
+import { CommandMenu } from '@/components/command-menu';
 import { SiteNav } from '@/components/site-nav';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { profile } from '@/lib/content';
 
 export function SiteHeader() {
@@ -12,7 +13,10 @@ export function SiteHeader() {
           <span>{profile.name}</span>
         </Link>
         <SiteNav />
-        <ThemeToggle />
+        <div className="header-actions">
+          <CommandMenu />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

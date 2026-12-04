@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { ContactPanel } from '@/components/contact-panel';
+import { GitHubRepos } from '@/components/github-repos';
+import { ArrowRightIcon, DownloadIcon } from '@/components/icons';
 import { ProjectCard } from '@/components/project-card';
 import { Button } from '@/components/ui/button';
 import { profile, projects } from '@/lib/content';
@@ -38,13 +41,36 @@ export default function HomePage() {
     <>
       <section className="shell hero" aria-labelledby="intro-title">
         <div className="hero-content">
-          <p className="hero-role">{profile.headline}</p>
+          <p className="hero-status">
+            <span className="status-dot" aria-hidden="true" />
+            {profile.status}
+          </p>
+          <p className="hero-role">{profile.eyebrow}</p>
           <h1 id="intro-title">{profile.name}<span aria-hidden="true">.</span></h1>
           <p className="hero-intro">{profile.intro}</p>
           <div className="hero-actions">
-            <Button asChild><Link href="/projects">Xem dự án</Link></Button>
+            <Button asChild>
+              <Link href="/projects">
+                Xem dự án
+                <ArrowRightIcon size={15} />
+              </Link>
+            </Button>
+            <Button asChild variant="secondary">
+              <a href={profile.cvUrl} download={profile.cvFileName}>
+                <DownloadIcon size={15} />
+                Tải CV AI Engineer
+              </a>
+            </Button>
             <Button asChild variant="secondary"><Link href="#contact">Liên hệ</Link></Button>
           </div>
+          <dl className="hero-highlights">
+            {profile.highlights.map(({ value, label }) => (
+              <div className="hero-highlight-item" key={label}>
+                <dt>{value}</dt>
+                <dd>{label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="hero-media">
           <Image fill src={heroImage} alt="" loading="eager" fetchPriority="high" sizes={heroSizes} />
@@ -54,7 +80,7 @@ export default function HomePage() {
         <section className="shell section featured-section" aria-labelledby="featured-title">
           <div className="section-heading">
             <h2 id="featured-title">Dự án nổi bật</h2>
-            <Link href="/projects" className="project-action">Xem tất cả</Link>
+            <Link href="/projects" className="project-action">Xem tất cả ({projects.length})</Link>
           </div>
           <ul className="project-grid featured-grid" role="list">
             {featuredProjects.map((project, index) => (
@@ -70,6 +96,9 @@ export default function HomePage() {
           </ul>
         </section>
       )}
+      <Suspense fallback={null}>
+        <GitHubRepos />
+      </Suspense>
       <div className="shell section"><ContactPanel /></div>
     </>
   );

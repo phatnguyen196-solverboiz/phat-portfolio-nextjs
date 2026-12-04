@@ -27,7 +27,10 @@ export function ProjectCard({
         />
       </div>
       <CardContent>
-        <p className="project-category">{project.category}</p>
+        <div className="project-meta">
+          <p className="project-category">{project.category}</p>
+          <span className="project-year">{project.year}</span>
+        </div>
         <h3><Link className="project-title-link" href={href}>{project.title}</Link></h3>
         <p>{project.description}</p>
         <ul className="tag-list" aria-label="Công nghệ">

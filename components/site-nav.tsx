@@ -7,6 +7,7 @@ const pages = [
   { href: '/', label: 'Trang chủ' },
   { href: '/projects', label: 'Dự án' },
   { href: '/about', label: 'Giới thiệu' },
+  { href: '/lab', label: 'Mô phỏng' },
 ];
 
 export function SiteNav() {

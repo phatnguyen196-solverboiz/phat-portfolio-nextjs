@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { MoonIcon, SunIcon } from '@/components/icons';
 
 const storageKey = 'theme';
 const mediaQuery = '(prefers-color-scheme: dark)';
@@ -68,7 +69,7 @@ export function ThemeToggle() {
 
   return (
     <button type="button" className="theme-toggle" aria-label={label} title={label} onClick={toggle}>
-      <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+      {theme === 'dark' ? <SunIcon size={18} /> : <MoonIcon size={18} />}
     </button>
   );
 }

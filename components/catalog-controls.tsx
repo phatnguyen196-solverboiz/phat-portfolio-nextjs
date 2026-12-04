@@ -91,7 +91,7 @@ export function CatalogControls({ tag, query, filters, resultCount, children }: 
               name="q"
               defaultValue={query}
               maxLength={maxProjectQueryLength}
-              placeholder="Ví dụ, phổ quang học"
+              placeholder="Ví dụ: SQL, ESP32, RAG, tiếng Việt"
               onInput={() => { revision.current += 1; }}
               onCompositionStart={() => { composing.current = true; }}
               onCompositionEnd={() => { composing.current = false; }}

@@ -8,7 +8,8 @@ import { siteOpenGraph } from '@/lib/site';
 import '../catalog-feedback.css';
 
 const title = 'Dự án';
-const description = 'Khám phá các dự án lập trình, dữ liệu và khoa học trong portfolio của Phát.';
+const description =
+  'Khám phá các dự án AI (RAG, Text-to-SQL, Voice Agent), dữ liệu, nhúng ESP32 và web của Nguyễn Trọng Phát.';
 
 export const metadata: Metadata = {
   title,
@@ -38,7 +39,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Sea
     <section className="shell section page-heading project-listing" aria-labelledby="projects-title">
       <div className="catalog-heading">
         <h1 id="projects-title">Dự án</h1>
-        <p>Những dự án web, dữ liệu và mô phỏng trong portfolio của mình.</p>
+        <p>Các dự án AI ứng dụng, phân tích dữ liệu, nhúng ESP32 và phát triển web đã công bố trên GitHub.</p>
       </div>
       <CatalogControls tag={tag} query={query} filters={filters} resultCount={results.length}>
         {results.length > 0 ? (
