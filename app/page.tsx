@@ -9,8 +9,30 @@ import heroImage from '@/public/images/hero.webp';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
+const heroSizes = [
+  '(max-width: 700px) calc(100vw - 2rem)',
+  // On tablets the 3:2 source must cover the 27rem-tall crop.
+  '(max-width: 850px) max(40.5rem, calc(85vw - 2.125rem))',
+  'min(calc(85vw - 3.4rem), 64.6rem)',
+].join(', ');
+
+const primaryFeaturedSizes = [
+  '(max-width: 700px) calc(100vw - 2rem - 2px)',
+  '(max-width: 850px) calc((100vw - 2.5rem - 2px) / 2)',
+  '(max-width: 979px) calc((100vw - 4rem - 2px) / 2)',
+  'calc((min(100vw - 4rem, 76rem) - clamp(1rem, 2vw, 1.5rem)) * 0.517 - 2px)',
+].join(', ');
+
+const compactFeaturedSizes = [
+  '(max-width: 700px) calc(100vw - 2rem - 2px)',
+  '(max-width: 850px) calc((100vw - 2.5rem - clamp(1rem, 2vw, 1.5rem)) / 2 - 2px)',
+  '(max-width: 979px) calc((100vw - 4rem - clamp(1rem, 2vw, 1.5rem)) / 2 - 2px)',
+  'calc((min(100vw - 4rem, 76rem) - clamp(1rem, 2vw, 1.5rem)) * 0.169)',
+].join(', ');
+
 export default function HomePage() {
   const featuredProjects = projects.filter((project) => project.featured);
+  const hasFeaturedLayout = featuredProjects.length === 3;
 
   return (
     <>
@@ -25,7 +47,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-media">
-          <Image fill src={heroImage} alt="" loading="eager" fetchPriority="high" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 83vw, 1034px" />
+          <Image fill src={heroImage} alt="" loading="eager" fetchPriority="high" sizes={heroSizes} />
         </div>
       </section>
       {featuredProjects.length > 0 && (
@@ -34,9 +56,18 @@ export default function HomePage() {
             <h2 id="featured-title">Dự án nổi bật</h2>
             <Link href="/projects" className="project-action">Xem tất cả</Link>
           </div>
-          <div className="project-grid featured-grid">
-            {featuredProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
-          </div>
+          <ul className="project-grid featured-grid" role="list">
+            {featuredProjects.map((project, index) => (
+              <li key={project.slug}>
+                <ProjectCard
+                  project={project}
+                  imageSizes={hasFeaturedLayout
+                    ? (index === 0 ? primaryFeaturedSizes : compactFeaturedSizes)
+                    : undefined}
+                />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
       <div className="shell section"><ContactPanel /></div>

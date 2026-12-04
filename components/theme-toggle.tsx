@@ -41,6 +41,7 @@ function subscribe(update: () => void) {
   media.addEventListener('change', sync);
   window.addEventListener('storage', sync);
   window.addEventListener(toggleEvent, sync);
+  applyTheme();
 
   return () => {
     media.removeEventListener('change', sync);

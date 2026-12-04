@@ -2,7 +2,7 @@
 
 Website cá nhân nhiều trang bằng Next.js App Router, React, TypeScript và Tailwind CSS. Nội dung dự án bắt đầu từ portfolio JavaScript gốc của Phát. Hình ảnh minh họa thay cho ảnh chụp dự án khi chưa có tư liệu để công khai.
 
-[Portfolio công khai của Phát](https://github.com/phatnguyen196-solverboiz/Portfolio)
+[Website trên Vercel](https://phat-portfolio-nextjs.vercel.app/) · [Repo JavaScript ban đầu](https://github.com/phatnguyen196-solverboiz/javascript-projects)
 
 ## Chạy trên máy
 
@@ -18,9 +18,12 @@ Mở `http://localhost:3000`. Để kiểm tra bản production, chạy lần l�
 ```bash
 npm run lint
 npm run typecheck
+npm test
 npm run build
 npm start
 ```
+
+Để chạy kiểm thử trình duyệt sau khi build, dùng `npx playwright install chromium` một lần rồi chạy `npm run test:e2e`. Playwright tự mở và đóng server production trên cổng 4175. Workflow CI chạy lint, TypeScript, unit test, build và kiểm thử Chromium trên các pull request và các lần push vào `main`.
 
 ## Sơ đồ route
 
@@ -36,6 +39,8 @@ npm start
 ## Cập nhật nội dung
 
 Font Geist được phục vụ từ chính website, gồm bộ ký tự tiếng Việt. Có thể đổi màu sáng/tối trong `app/site.css`. Tìm kiếm hỗ trợ tiếng Việt không dấu. Khi người xem mở một bài từ danh mục, nút quay lại khôi phục tag và từ khóa trong URL. Mỗi bài có mục lục dẫn tới từng phần và gợi ý dự án dựa trên tag chung.
+
+Danh sách tag được tạo từ dữ liệu dự án. Con số bên mỗi tag cho biết có bao nhiêu dự án khớp từ khóa nếu chọn tag đó. Khi tắt JavaScript, biểu mẫu tìm kiếm gửi GET tới server, các liên kết lọc vẫn mở được và giao diện tự dùng bảng màu của thiết bị.
 
 Sửa tên, tiểu sử, liên hệ, kỹ năng và danh mục trong `lib/content.ts`. Mỗi dự án có `slug` duy nhất và các mục nội dung trong `sections`. Đặt `featured: true` để hiện dự án ở trang chủ. Hình minh họa nằm trong `public/images/`. Dùng nội dung, ảnh và liên kết bạn có thể công khai khi deploy.
 

@@ -1,0 +1,27 @@
+.catalog-filter-count {
+  min-inline-size: 1.3rem;
+  margin-inline-start: .38rem;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 1rem;
+  text-align: center;
+  font-size: .78rem;
+  line-height: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalog-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--accent);
+  font-weight: 640;
+}
+
+.catalog-feedback::before {
+  width: .55rem;
+  height: .55rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}

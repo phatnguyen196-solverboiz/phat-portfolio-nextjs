@@ -83,7 +83,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </header>
       <figure className="detail-figure">
         <div className="project-image detail-image">
-          <Image fill src={project.image} alt={project.imageAlt} sizes="(max-width: 1000px) 100vw, 1000px" preload />
+          <Image
+            fill
+            src={project.image}
+            alt={project.imageAlt}
+            sizes="(max-width: 700px) calc(100vw - 2rem - 2px), (max-width: 850px) calc(100vw - 2.5rem - 2px), calc(min(100vw - 4rem, 64rem) - 2px)"
+            preload
+          />
         </div>
         <figcaption>Hình minh họa dự án</figcaption>
       </figure>
