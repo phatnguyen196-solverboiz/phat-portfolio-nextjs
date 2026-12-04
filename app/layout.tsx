@@ -8,12 +8,12 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: `${profile.name} · Portfolio cá nhân`, template: `%s · ${profile.name}` },
+  title: { default: `${profile.name} · AI & Systems Portfolio`, template: `%s · ${profile.name}` },
   description: profile.intro,
   icons: { icon: '/favicon.svg' },
   openGraph: {
     ...siteOpenGraph,
-    title: `${profile.name} · Portfolio cá nhân`,
+    title: `${profile.name} · AI & Systems Portfolio`,
     description: profile.intro,
   },
 };
@@ -29,10 +29,10 @@ const themeScript = `(() => {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
-        <a className="skip-link" href="#main-content">Đến nội dung chính</a>
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         <SiteHeader />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter />

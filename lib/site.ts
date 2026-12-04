@@ -16,7 +16,7 @@ export const siteUrl = getSiteUrl();
 
 export const siteOpenGraph = {
   type: 'website' as const,
-  locale: 'vi_VN',
-  siteName: `${profile.name} · Portfolio cá nhân`,
-  images: [{ url: heroImage.src, width: heroImage.width, height: heroImage.height, alt: 'Minh họa lăng kính dưới ánh sáng xanh' }],
+  locale: 'en_US',
+  siteName: `${profile.name} · Portfolio`,
+  images: [{ url: heroImage.src, width: heroImage.width, height: heroImage.height, alt: 'Workspace and prism visual under neon blue lighting' }],
 };

@@ -112,7 +112,7 @@ export function PhysicsLab() {
             className="lab-svg"
             viewBox="0 0 280 240"
             role="img"
-            aria-label={`Mô phỏng con lắc đơn với góc lệch hiện tại ${thetaDeg} độ`}
+            aria-label={`Simple pendulum simulation at ${thetaDeg} degrees`}
           >
             <defs>
               <radialGradient id="lab-bob-glow" cx="35%" cy="35%" r="65%">
@@ -136,8 +136,8 @@ export function PhysicsLab() {
 
         <div className="lab-chart">
           <div className="lab-chart-header">
-            <span>Đồ thị góc lệch θ(t)</span>
-            <span className="lab-mono">rad / mẫu gần nhất</span>
+            <span>Angle plot θ(t)</span>
+            <span className="lab-mono">rad / recent samples</span>
           </div>
           <svg className="lab-wave-svg" viewBox="0 0 360 180" aria-hidden="true">
             <line x1="0" y1="45" x2="360" y2="45" className="lab-grid" />
@@ -147,15 +147,15 @@ export function PhysicsLab() {
           </svg>
           <div className="lab-telemetry">
             <div className="lab-metric">
-              <span className="lab-metric-label">Chu kỳ lý thuyết T</span>
+              <span className="lab-metric-label">Period T</span>
               <strong className="lab-mono">{period} s</strong>
             </div>
             <div className="lab-metric">
-              <span className="lab-metric-label">Góc θ(t)</span>
+              <span className="lab-metric-label">Angle θ(t)</span>
               <strong className="lab-mono">{thetaDeg}°</strong>
             </div>
             <div className="lab-metric">
-              <span className="lab-metric-label">Vận tốc góc ω</span>
+              <span className="lab-metric-label">Angular velocity ω</span>
               <strong className="lab-mono">{omegaStr} rad/s</strong>
             </div>
           </div>
@@ -165,7 +165,7 @@ export function PhysicsLab() {
       <div className="lab-controls">
         <label className="lab-slider">
           <span>
-            Chiều dài dây L <strong className="lab-mono">{length.toFixed(1)} m</strong>
+            Length L <strong className="lab-mono">{length.toFixed(1)} m</strong>
           </span>
           <input
             type="range"
@@ -179,7 +179,7 @@ export function PhysicsLab() {
 
         <label className="lab-slider">
           <span>
-            Góc thả ban đầu θ₀ <strong className="lab-mono">{initialDeg}°</strong>
+            Initial angle θ₀ <strong className="lab-mono">{initialDeg}°</strong>
           </span>
           <input
             type="range"
@@ -197,7 +197,7 @@ export function PhysicsLab() {
 
         <label className="lab-slider">
           <span>
-            Hệ số cản ζ <strong className="lab-mono">{damping.toFixed(2)}</strong>
+            Damping ζ <strong className="lab-mono">{damping.toFixed(2)}</strong>
           </span>
           <input
             type="range"
@@ -212,11 +212,11 @@ export function PhysicsLab() {
         <div className="lab-buttons">
           <Button type="button" onClick={() => setRunning((prev) => !prev)}>
             {running ? <PauseIcon size={16} /> : <PlayIcon size={16} />}
-            {running ? 'Tạm dừng' : 'Chạy mô phỏng'}
+            {running ? 'Pause' : 'Run'}
           </Button>
           <Button type="button" variant="secondary" onClick={() => resetSimulation(initialDeg)}>
             <ResetIcon size={16} />
-            Đặt lại
+            Reset
           </Button>
         </div>
       </div>

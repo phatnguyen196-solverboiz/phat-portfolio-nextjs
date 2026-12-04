@@ -78,12 +78,14 @@ export function CatalogControls({ tag, query, filters, resultCount, children }: 
     navigate(projectsHref(tag, nextQuery));
   }
 
+  const countLabel = resultCount === 1 ? 'project' : 'projects';
+
   return (
     <>
       <div className="project-tools">
         <form action="/projects" method="get" role="search" className="project-search" onSubmit={submitSearch}>
           <div className="search-field">
-            <label htmlFor="project-query">Tìm dự án</label>
+            <label htmlFor="project-query">Search projects</label>
             <input
               ref={field}
               id="project-query"
@@ -91,19 +93,20 @@ export function CatalogControls({ tag, query, filters, resultCount, children }: 
               name="q"
               defaultValue={query}
               maxLength={maxProjectQueryLength}
-              placeholder="Ví dụ: SQL, ESP32, RAG, tiếng Việt"
+              placeholder="e.g. SQL, ESP32, RAG, Voice"
               onInput={() => { revision.current += 1; }}
               onCompositionStart={() => { composing.current = true; }}
               onCompositionEnd={() => { composing.current = false; }}
             />
           </div>
           {tag && <input type="hidden" name="tag" value={tag} />}
-          <Button type="submit">Tìm kiếm</Button>
+          <Button type="submit">Search</Button>
         </form>
-        <nav aria-label="Lọc dự án theo công nghệ" className="filter-bar">
+        <nav aria-label="Filter projects by technology" className="filter-bar">
           {filters.map(({ value, label, count }, index) => {
             const href = projectsHref(value, query);
             const descriptionId = `${countId}-count-${index}`;
+            const itemCountLabel = count === 1 ? 'project' : 'projects';
             return (
               <Link
                 key={value}
@@ -115,19 +118,19 @@ export function CatalogControls({ tag, query, filters, resultCount, children }: 
               >
                 {label}
                 <span className="catalog-filter-count" aria-hidden="true">{count}</span>
-                <span id={descriptionId} hidden>{count} dự án</span>
+                <span id={descriptionId} hidden>{count} {itemCountLabel}</span>
               </Link>
             );
           })}
         </nav>
       </div>
-      <h2 className="sr-only">Danh sách dự án</h2>
+      <h2 className="sr-only">Project list</h2>
       <div className="catalog-summary">
         <p className="results-count" role="status" aria-atomic="true">
           {showFeedback ? (
-            <span className="catalog-feedback">Đang cập nhật danh sách…</span>
+            <span className="catalog-feedback">Updating projects…</span>
           ) : (
-            <>{resultCount} dự án{query ? ` cho “${query}”` : ''}</>
+            <>{resultCount} {countLabel}{query ? ` for “${query}”` : ''}</>
           )}
         </p>
         {hasFilters && (
@@ -140,7 +143,7 @@ export function CatalogControls({ tag, query, filters, resultCount, children }: 
               navigate('/projects', document.activeElement === clear.current);
             }}
           >
-            Xóa bộ lọc
+            Clear filters
           </Link>
         )}
       </div>

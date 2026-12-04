@@ -54,7 +54,7 @@ function subscribe(update: () => void) {
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, currentTheme, serverTheme);
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
-  const label = nextTheme === 'dark' ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng';
+  const label = nextTheme === 'dark' ? 'Switch to dark mode' : 'Switch to light mode';
 
   function toggle() {
     try {

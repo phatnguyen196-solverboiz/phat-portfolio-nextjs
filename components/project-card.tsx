@@ -33,7 +33,7 @@ export function ProjectCard({
         </div>
         <h3><Link className="project-title-link" href={href}>{project.title}</Link></h3>
         <p>{project.description}</p>
-        <ul className="tag-list" aria-label="Công nghệ">
+        <ul className="tag-list" aria-label="Technologies">
           {project.tags.map((tag) => <li className="tag" key={tag}>{tagLabels[tag] ?? tag}</li>)}
         </ul>
       </CardContent>

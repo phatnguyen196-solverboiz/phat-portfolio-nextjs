@@ -7,8 +7,8 @@ export function ContactPanel() {
   return (
     <section id="contact" className="contact-panel">
       <div className="contact-panel-info">
-        <h2>Liên hệ</h2>
-        <p>Sẵn sàng trao đổi về cơ hội Thực tập / Fresher AI Engineer, Mô phỏng Tính toán, Nhúng ESP32 hoặc Web.</p>
+        <h2>Contact</h2>
+        <p>Open to AI Engineer Intern / Fresher roles, computational simulation, ESP32 embedded systems, and web projects.</p>
         <div className="contact-channels">
           <VietnamClockBadge />
           <div className="contact-direct-row">
@@ -27,14 +27,14 @@ export function ContactPanel() {
         <Button asChild>
           <a href={profile.cvUrl} download={profile.cvFileName}>
             <DownloadIcon size={16} />
-            Tải CV AI Engineer
+            Download AI Engineer CV
           </a>
         </Button>
         <CopyEmailButton />
         <Button asChild variant="secondary">
           <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
             <GithubIcon size={16} />
-            GitHub của Phát
+            GitHub
             <ExternalLinkIcon size={14} />
           </a>
         </Button>

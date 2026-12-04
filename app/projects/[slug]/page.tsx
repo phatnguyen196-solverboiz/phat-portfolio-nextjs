@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = await resolveProject(params);
   const url = `/projects/${project.slug}`;
   const title = `${project.title} · ${profile.name}`;
-  const images = [{ url: project.image, alt: project.imageAlt || `Minh họa dự án ${project.title}` }];
+  const images = [{ url: project.image, alt: project.imageAlt || `Illustration for ${project.title}` }];
 
   return {
     title: project.title,
@@ -43,7 +43,7 @@ function articleSections(sections: Project['sections']) {
   const ids = new Set<string>();
 
   return sections.map((section) => {
-    const slug = normalizeProjectText(section.title).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'muc';
+    const slug = normalizeProjectText(section.title).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
     let id = slug;
     for (let suffix = 2; ids.has(id); suffix += 1) id = `${slug}-${suffix}`;
     ids.add(id);
@@ -72,14 +72,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <article className="shell section detail-article" aria-labelledby="detail-title">
       <header className="detail-intro">
-        <ProjectContextLink className="project-action detail-back" href="/projects">Quay lại danh sách</ProjectContextLink>
+        <ProjectContextLink className="project-action detail-back" href="/projects">Back to projects</ProjectContextLink>
         <div className="project-meta">
           <p className="project-category">{project.category}</p>
           <span className="project-year">{project.year}</span>
         </div>
         <h1 id="detail-title">{project.title}</h1>
         <p>{project.description}</p>
-        <ul className="tag-list" aria-label="Công nghệ">
+        <ul className="tag-list" aria-label="Technologies">
           {project.tags.map((tag) => (
             <li key={tag}><Link className="tag" href={projectsHref(tag)}>{tagLabels[tag] ?? tag}</Link></li>
           ))}
@@ -95,12 +95,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             preload
           />
         </div>
-        <figcaption>Hình minh họa dự án</figcaption>
+        <figcaption>Project illustration</figcaption>
       </figure>
       <div className="detail-reading">
         {sections.length > 1 && (
           <nav className="detail-toc" aria-labelledby="detail-toc-title">
-            <p id="detail-toc-title">Nội dung bài viết</p>
+            <p id="detail-toc-title">On this page</p>
             <ul>
               {sections.map(({ id, title }) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}
             </ul>
@@ -109,7 +109,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="detail-copy">
           {project.highlights.length > 0 && (
             <div className="detail-highlights">
-              <h2>Điểm nhấn & Kết quả đo lường</h2>
+              <h2>Key Highlights & Benchmarks</h2>
               <ul>
                 {project.highlights.map((item) => (
                   <li key={item}>{item}</li>
@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </div>
       {related.length > 0 && (
         <section className="detail-related" aria-labelledby="related-title">
-          <h2 id="related-title">Dự án liên quan</h2>
+          <h2 id="related-title">Related Projects</h2>
           <ul className="detail-related-grid">
             {related.map((item) => (
               <li key={item.slug}>

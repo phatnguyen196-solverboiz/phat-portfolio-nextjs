@@ -51,17 +51,17 @@ export default function HomePage() {
           <div className="hero-actions">
             <Button asChild>
               <Link href="/projects">
-                Xem dự án
+                View Projects
                 <ArrowRightIcon size={15} />
               </Link>
             </Button>
             <Button asChild variant="secondary">
               <a href={profile.cvUrl} download={profile.cvFileName}>
                 <DownloadIcon size={15} />
-                Tải CV AI Engineer
+                Download AI Engineer CV
               </a>
             </Button>
-            <Button asChild variant="secondary"><Link href="#contact">Liên hệ</Link></Button>
+            <Button asChild variant="secondary"><Link href="#contact">Contact</Link></Button>
           </div>
           <dl className="hero-highlights">
             {profile.highlights.map(({ value, label }) => (
@@ -79,8 +79,8 @@ export default function HomePage() {
       {featuredProjects.length > 0 && (
         <section className="shell section featured-section" aria-labelledby="featured-title">
           <div className="section-heading">
-            <h2 id="featured-title">Dự án nổi bật</h2>
-            <Link href="/projects" className="project-action">Xem tất cả ({projects.length})</Link>
+            <h2 id="featured-title">Featured Projects</h2>
+            <Link href="/projects" className="project-action">View all ({projects.length})</Link>
           </div>
           <ul className="project-grid featured-grid" role="list">
             {featuredProjects.map((project, index) => (

@@ -4,17 +4,17 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const pages = [
-  { href: '/', label: 'Trang chủ' },
-  { href: '/projects', label: 'Dự án' },
-  { href: '/about', label: 'Giới thiệu' },
-  { href: '/lab', label: 'Mô phỏng' },
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/lab', label: 'Lab' },
 ];
 
 export function SiteNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="site-nav" aria-label="Điều hướng chính">
+    <nav className="site-nav" aria-label="Main navigation">
       {pages.map(({ href, label }) => {
         const isPage = pathname === href;
         const isSection = href !== '/' && pathname.startsWith(href + '/');
@@ -24,7 +24,7 @@ export function SiteNav() {
           </Link>
         );
       })}
-      <Link href={pathname === '/' || pathname === '/about' ? '#contact' : '/about#contact'}>Liên hệ</Link>
+      <Link href={pathname === '/' || pathname === '/about' ? '#contact' : '/about#contact'}>Contact</Link>
     </nav>
   );
 }

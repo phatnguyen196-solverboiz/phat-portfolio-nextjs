@@ -7,13 +7,13 @@ export function SiteFooter() {
       <div className="shell footer-inner">
         <div className="footer-brand-group">
           <Link href="/" className="site-brand">{profile.name}</Link>
-          <span className="footer-copy">© 2026 · HCMUS · Vật lý Kỹ thuật</span>
+          <span className="footer-copy">© 2026 · Engineering Physics, HCMUS</span>
         </div>
         <div className="footer-links">
-          <Link href="/projects">Dự án</Link>
-          <Link href="/about">Giới thiệu</Link>
-          <Link href="/lab">Mô phỏng</Link>
-          <a href={profile.cvUrl} download={profile.cvFileName}>Tải CV</a>
+          <Link href="/projects">Projects</Link>
+          <Link href="/about">About</Link>
+          <Link href="/lab">Lab</Link>
+          <a href={profile.cvUrl} download={profile.cvFileName}>Download CV</a>
           <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>

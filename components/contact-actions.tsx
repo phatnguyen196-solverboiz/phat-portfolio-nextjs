@@ -21,7 +21,7 @@ export function CopyEmailButton({ variant = 'secondary' }: { variant?: 'primary'
   return (
     <Button type="button" variant={variant} onClick={handleCopy} className="no-js-hide">
       {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-      {copied ? 'Đã sao chép Email!' : 'Sao chép Email'}
+      {copied ? 'Email Copied' : 'Copy Email'}
     </Button>
   );
 }
@@ -30,7 +30,7 @@ export function PrintCvButton() {
   return (
     <Button type="button" variant="secondary" onClick={() => window.print()} className="no-print no-js-hide">
       <PrinterIcon size={16} />
-      In / Xuất CV (PDF)
+      Print / Export CV (PDF)
     </Button>
   );
 }
@@ -46,7 +46,7 @@ function readVietnamClock(): ClockSnapshot {
     second: '2-digit',
     hour12: false,
   }).format(now);
-  const dateStr = new Intl.DateTimeFormat('vi-VN', {
+  const dateStr = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Ho_Chi_Minh',
     weekday: 'short',
     day: 'numeric',
@@ -79,7 +79,7 @@ export function VietnamClockBadge() {
     <div className="contact-clock-pill">
       <ClockIcon size={15} />
       <span className="contact-clock-mono">{clock ? clock.timeStr : '--:--:--'}</span>
-      <span>· GMT+7 ({clock ? (clock.isWorkingHours ? 'Đang trong giờ làm việc' : 'Ngoài giờ') : 'TP.HCM'})</span>
+      <span>· GMT+7 ({clock ? (clock.isWorkingHours ? 'Online' : 'Offline') : 'Ho Chi Minh City'})</span>
     </div>
   );
 }

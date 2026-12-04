@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { profile } from '@/lib/content';
 import { siteOpenGraph } from '@/lib/site';
 
-const title = 'Phòng lab mô phỏng';
-const description = 'Mô phỏng con lắc đơn phi tuyến tương tác theo thời gian thực với React, TypeScript và SVG.';
+const title = 'Simulation Lab';
+const description = 'Interactive nonlinear simple pendulum simulation integrated in real time with React, TypeScript, and SVG.';
 
 export const metadata: Metadata = {
   title,
@@ -19,16 +19,16 @@ export default function LabPage() {
   return (
     <section className="shell section page-heading" aria-labelledby="lab-title">
       <div className="catalog-heading" style={{ marginBottom: '1.75rem' }}>
-        <p className="project-category">Vật lý Tính toán & Tương tác Web</p>
-        <h1 id="lab-title">Phòng lab con lắc đơn</h1>
+        <p className="project-category">Computational Physics & Web Interaction</p>
+        <h1 id="lab-title">Simple Pendulum Lab</h1>
         <p>
-          Minh họa giải phương trình vi phân phi tuyến con lắc đơn bằng tích phân điểm giữa (RK2) và vẽ đồ thị góc lệch θ(t) trực tiếp trên trình duyệt.
+          Nonlinear pendulum ODE integrated in real time via RK2 midpoint integration with live SVG θ(t) angle plotting.
         </p>
       </div>
       <PhysicsLab />
       <div className="hero-actions">
-        <Button asChild><Link href="/projects">Xem các dự án chính</Link></Button>
-        <Button asChild variant="secondary"><Link href="/about">Xem hồ sơ HCMUS & CV</Link></Button>
+        <Button asChild><Link href="/projects">View Projects</Link></Button>
+        <Button asChild variant="secondary"><Link href="/about">About & Resume</Link></Button>
       </div>
     </section>
   );

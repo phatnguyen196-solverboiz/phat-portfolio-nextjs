@@ -4,10 +4,10 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  CheckIcon,
   CodeIcon,
   CommandIcon,
   CopyIcon,
-  CheckIcon,
   DownloadIcon,
   ExternalLinkIcon,
   GithubIcon,
@@ -76,37 +76,37 @@ export function CommandMenu() {
     const navItems: CommandItem[] = [
       {
         id: 'nav-home',
-        group: 'Điều hướng',
-        label: 'Trang chủ',
+        group: 'Navigation',
+        label: 'Home',
         hint: '/',
-        keywords: 'trang chu home dau trang',
+        keywords: 'home landing top',
         icon: SparklesIcon,
         run: () => go('/'),
       },
       {
         id: 'nav-projects',
-        group: 'Điều hướng',
-        label: 'Danh sách Dự án',
+        group: 'Navigation',
+        label: 'Projects Catalog',
         hint: '/projects',
-        keywords: 'du an projects san pham',
+        keywords: 'projects catalog work',
         icon: CodeIcon,
         run: () => go('/projects'),
       },
       {
         id: 'nav-about',
-        group: 'Điều hướng',
-        label: 'Giới thiệu, CV & Kinh nghiệm',
+        group: 'Navigation',
+        label: 'About, Resume & Experience',
         hint: '/about',
-        keywords: 'gioi thieu about cv hcmus lazinet toeic gpa',
+        keywords: 'about cv resume hcmus lazinet toeic gpa',
         icon: GraduationCapIcon,
         run: () => go('/about'),
       },
       {
         id: 'nav-lab',
-        group: 'Điều hướng',
-        label: 'Phòng lab Con lắc đơn',
+        group: 'Navigation',
+        label: 'Simple Pendulum Lab',
         hint: '/lab',
-        keywords: 'mo phong vat ly lab con lac pendulum',
+        keywords: 'physics simulation lab pendulum',
         icon: SparklesIcon,
         run: () => go('/lab'),
       },
@@ -114,7 +114,7 @@ export function CommandMenu() {
 
     const projectItems: CommandItem[] = projects.map((project) => ({
       id: `project-${project.slug}`,
-      group: 'Dự án tiêu biểu',
+      group: 'Featured Projects',
       label: project.title,
       hint: project.category,
       keywords: `${project.title} ${project.category} ${project.description} ${project.tags.join(' ')}`,
@@ -125,10 +125,10 @@ export function CommandMenu() {
     const actionItems: CommandItem[] = [
       {
         id: 'act-download-cv',
-        group: 'Thao tác nhanh',
-        label: 'Tải CV AI Engineer (PDF)',
+        group: 'Quick Actions',
+        label: 'Download AI Engineer CV (PDF)',
         hint: 'PDF',
-        keywords: 'tai download cv ai engineer pdf ho so',
+        keywords: 'download cv ai engineer pdf resume',
         icon: DownloadIcon,
         run: () => {
           close();
@@ -142,10 +142,10 @@ export function CommandMenu() {
       },
       {
         id: 'act-copy-email',
-        group: 'Thao tác nhanh',
-        label: copiedEmail ? 'Đã sao chép Email!' : `Sao chép Email (${profile.email})`,
+        group: 'Quick Actions',
+        label: copiedEmail ? 'Email Copied!' : `Copy Email (${profile.email})`,
         hint: 'Copy',
-        keywords: 'sao chep copy email mail phatnguyen1962005',
+        keywords: 'copy email mail phatnguyen1962005',
         icon: copiedEmail ? CheckIcon : CopyIcon,
         run: async () => {
           try {
@@ -162,10 +162,10 @@ export function CommandMenu() {
       },
       {
         id: 'act-theme',
-        group: 'Thao tác nhanh',
-        label: 'Đổi giao diện Sáng / Tối',
+        group: 'Quick Actions',
+        label: 'Toggle Light / Dark Theme',
         hint: 'Theme',
-        keywords: 'theme sang toi dark light giao dien',
+        keywords: 'theme dark light toggle mode',
         icon: MoonIcon,
         run: () => {
           const isDark = document.documentElement.dataset.theme === 'dark';
@@ -182,10 +182,10 @@ export function CommandMenu() {
       },
       {
         id: 'act-print',
-        group: 'Thao tác nhanh',
-        label: 'In / Xuất CV (PDF)',
+        group: 'Quick Actions',
+        label: 'Print / Export CV (PDF)',
         hint: 'Ctrl+P',
-        keywords: 'in print pdf cv ho so',
+        keywords: 'print pdf cv resume',
         icon: PrinterIcon,
         run: () => {
           close();
@@ -194,8 +194,8 @@ export function CommandMenu() {
       },
       {
         id: 'act-github',
-        group: 'Hồ sơ ngoài',
-        label: `Mở GitHub (@${profile.username})`,
+        group: 'Profiles',
+        label: `Open GitHub (@${profile.username})`,
         hint: '↗',
         keywords: 'github profile repo',
         icon: GithubIcon,
@@ -206,10 +206,10 @@ export function CommandMenu() {
       },
       {
         id: 'act-linkedin',
-        group: 'Hồ sơ ngoài',
-        label: 'Mở LinkedIn (Nguyễn Trọng Phát)',
+        group: 'Profiles',
+        label: 'Open LinkedIn (Nguyen Trong Phat)',
         hint: '↗',
-        keywords: 'linkedin mang xa hoi profile',
+        keywords: 'linkedin profile social',
         icon: LinkedinIcon,
         run: () => {
           close();
@@ -218,10 +218,10 @@ export function CommandMenu() {
       },
       {
         id: 'act-contact',
-        group: 'Hồ sơ ngoài',
-        label: 'Đi tới mục Liên hệ',
+        group: 'Profiles',
+        label: 'Go to Contact',
         hint: '#contact',
-        keywords: 'lien he contact sdt dien thoai',
+        keywords: 'contact email phone',
         icon: ExternalLinkIcon,
         run: () => go('/about#contact'),
       },
@@ -278,8 +278,8 @@ export function CommandMenu() {
         type="button"
         className="cmd-trigger"
         onClick={() => setOpen(true)}
-        aria-label="Mở bảng lệnh nhanh (Ctrl+K)"
-        title="Bảng lệnh nhanh (Ctrl+K)"
+        aria-label="Open command palette (Ctrl+K)"
+        title="Command palette (Ctrl+K)"
       >
         <CommandIcon size={14} />
         <span>K</span>
@@ -291,7 +291,7 @@ export function CommandMenu() {
             className="cmd-dialog"
             role="dialog"
             aria-modal="true"
-            aria-label="Bảng lệnh nhanh"
+            aria-label="Command palette"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="cmd-input-wrap">
@@ -300,19 +300,19 @@ export function CommandMenu() {
                 ref={inputRef}
                 type="text"
                 className="cmd-input"
-                placeholder="Tìm trang, dự án hoặc thao tác (ví dụ: ESP32, CV, SQL)..."
+                placeholder="Search pages, projects, or actions (e.g. ESP32, CV, SQL)..."
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);
                   setActiveIndex(0);
                 }}
-                aria-label="Tìm kiếm trong bảng lệnh"
+                aria-label="Search command palette"
               />
               <kbd className="cmd-kbd">ESC</kbd>
             </div>
-            <div className="cmd-list" role="listbox" aria-label="Danh sách lệnh">
+            <div className="cmd-list" role="listbox" aria-label="Command results">
               {grouped.length === 0 ? (
-                <p className="cmd-empty">Không tìm thấy mục nào khớp với từ khóa.</p>
+                <p className="cmd-empty">No matching commands found.</p>
               ) : (
                 grouped.map(([groupName, groupItems]) => (
                   <div className="cmd-group" key={groupName}>

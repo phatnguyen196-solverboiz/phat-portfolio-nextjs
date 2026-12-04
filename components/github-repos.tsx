@@ -32,7 +32,7 @@ function formatRepoDate(dateString: string | null) {
   if (!dateString) return null;
   const parsed = new Date(dateString);
   if (Number.isNaN(parsed.getTime())) return null;
-  return new Intl.DateTimeFormat('vi-VN', { month: 'short', year: 'numeric' }).format(parsed);
+  return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(parsed);
 }
 
 async function fetchPublicRepos(username: string): Promise<GitHubRepo[]> {
@@ -71,15 +71,15 @@ export async function GitHubRepos() {
     <section className="shell section" aria-labelledby="github-heading" id="github">
       <div className="section-heading">
         <div>
-          <h2 id="github-heading">Kho mã nguồn GitHub</h2>
+          <h2 id="github-heading">GitHub Repositories</h2>
           <p className="section-subtitle">
-            Các kho mã nguồn công khai mới cập nhật gần đây của @{profile.username}.
+            Recently updated public repositories from @{profile.username}.
           </p>
         </div>
         <Button asChild variant="secondary">
           <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
             <GithubIcon size={16} />
-            Xem tất cả 20 repo
+            View all 20 repos
             <ExternalLinkIcon size={14} />
           </a>
         </Button>
@@ -98,7 +98,7 @@ export async function GitHubRepos() {
                     <ExternalLinkIcon size={14} />
                   </a>
                 </h3>
-                <p>{repo.description || 'Kho mã nguồn thực hành AI, dữ liệu và kỹ thuật.'}</p>
+                <p>{repo.description || 'Applied AI, data engineering, and embedded systems repository.'}</p>
                 <div className="repo-meta">
                   {repo.language && (
                     <span className="repo-lang">
@@ -106,11 +106,11 @@ export async function GitHubRepos() {
                       {repo.language}
                     </span>
                   )}
-                  <span className="repo-stat" aria-label={`${repo.stargazers_count ?? 0} sao`}>
+                  <span className="repo-stat" aria-label={`${repo.stargazers_count ?? 0} stars`}>
                     <StarIcon size={14} />
                     {repo.stargazers_count ?? 0}
                   </span>
-                  <span className="repo-stat" aria-label={`${repo.forks_count ?? 0} nhánh`}>
+                  <span className="repo-stat" aria-label={`${repo.forks_count ?? 0} forks`}>
                     <ForkIcon size={14} />
                     {repo.forks_count ?? 0}
                   </span>
@@ -122,8 +122,8 @@ export async function GitHubRepos() {
         </ul>
       ) : (
         <div className="empty-state">
-          <p>Xem toàn bộ 20 kho mã nguồn công khai trực tiếp trên GitHub.</p>
-          <p>Bao gồm Clause Atlas, Market Lens SQL, TableTalk VI, Proofline và cụm lab nhúng ESP32.</p>
+          <p>Explore all 20 public repositories directly on GitHub.</p>
+          <p>Includes Clause Atlas, Market Lens SQL, TableTalk VI, Proofline, and the ESP32 embedded lab suite.</p>
         </div>
       )}
     </section>

@@ -15,9 +15,9 @@ import { cvRows, experience, journey, profile, skills, tagLabels } from '@/lib/c
 import { projectsHref } from '@/lib/project-search';
 import { siteOpenGraph } from '@/lib/site';
 
-const title = 'Giới thiệu';
+const title = 'About';
 const description =
-  'Hồ sơ học thuật HCMUS (GPA 3.08/4.0, TOEIC 685 L&R / 250 S&W), kinh nghiệm tại Lazinet, kỹ năng AI, nhúng ESP32 và web của Nguyễn Trọng Phát.';
+  'HCMUS Engineering Physics profile (GPA 3.08/4.0, TOEIC 685 L&R / 250 S&W), Lazinet AI Developer experience, and ESP32/Web projects by Nguyen Trong Phat.';
 
 export const metadata: Metadata = {
   title,
@@ -39,14 +39,14 @@ export default function AboutPage() {
         <section className="page-heading about-header" aria-labelledby="about-title">
           <div>
             <p className="project-category">{profile.eyebrow}</p>
-            <h1 id="about-title">Về Phát</h1>
+            <h1 id="about-title">About</h1>
             <p className="about-lead">{profile.bio}</p>
           </div>
           <div className="hero-actions no-print">
             <Button asChild>
               <a href={profile.cvUrl} download={profile.cvFileName}>
                 <DownloadIcon size={16} />
-                Tải CV AI Engineer
+                Download AI Engineer CV
               </a>
             </Button>
             <PrintCvButton />
@@ -59,8 +59,8 @@ export default function AboutPage() {
               <GraduationCapIcon size={20} />
             </span>
             <div>
-              <h2 id="cv-card-title">Hồ sơ học thuật & Chứng chỉ</h2>
-              <p>{profile.university} · Niên khóa {profile.cohort}</p>
+              <h2 id="cv-card-title">Academic Profile & Credentials</h2>
+              <p>{profile.university} · Cohort {profile.cohort}</p>
             </div>
           </div>
           <dl className="cv-grid">
@@ -75,7 +75,7 @@ export default function AboutPage() {
 
         <section className="about-section" aria-labelledby="experience-title">
           <div className="section-heading">
-            <h2 id="experience-title">Kinh nghiệm thực tế</h2>
+            <h2 id="experience-title">Experience</h2>
           </div>
           <div className="experience-grid">
             {experience.map((item) => (
@@ -101,7 +101,7 @@ export default function AboutPage() {
 
         <section className="about-section" aria-labelledby="skills-title">
           <div className="section-heading">
-            <h2 id="skills-title">Kỹ năng & Công cụ</h2>
+            <h2 id="skills-title">Skills & Tooling</h2>
           </div>
           <div className="skills-three-grid">
             {skills.map((skill) => {
@@ -115,7 +115,7 @@ export default function AboutPage() {
                     <h3>{skill.title}</h3>
                   </div>
                   <p>{skill.description}</p>
-                  <ul className="skill-stack" aria-label={`Công cụ chính cho ${skill.title}`}>
+                  <ul className="skill-stack" aria-label={`Core stack for ${skill.title}`}>
                     {skill.stack.map((tool) => (
                       <li key={tool.name}>
                         <span>{tool.name}</span>
@@ -123,7 +123,7 @@ export default function AboutPage() {
                       </li>
                     ))}
                   </ul>
-                  <ul className="tag-list" aria-label="Xem dự án theo công nghệ">
+                  <ul className="tag-list" aria-label="Filter projects by technology">
                     {skill.tags.map((tag) => (
                       <li key={tag}>
                         <Link className="tag" href={projectsHref(tag)}>{tagLabels[tag] ?? tag}</Link>
@@ -138,7 +138,7 @@ export default function AboutPage() {
 
         <section className="about-section" aria-labelledby="journey-title">
           <div className="section-heading">
-            <h2 id="journey-title">Hành trình học thuật & Kỹ thuật</h2>
+            <h2 id="journey-title">Engineering Timeline</h2>
           </div>
           <ol className="timeline">
             {journey.map((step, index) => (
@@ -153,7 +153,7 @@ export default function AboutPage() {
                     <span className="timeline-period">{step.period}</span>
                   </div>
                   <p>{step.detail}</p>
-                  <ul className="timeline-tags" aria-label="Từ khóa">
+                  <ul className="timeline-tags" aria-label="Tags">
                     {step.tags.map((tag) => (
                       <li className="timeline-tag" key={tag}>{tag}</li>
                     ))}
