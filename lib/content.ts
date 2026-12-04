@@ -1,3 +1,8 @@
+import portfolioCover from '@/public/images/web.webp';
+import temperatureCover from '@/public/images/data.webp';
+import spectrumCover from '@/public/images/spectrum.webp';
+import pendulumCover from '@/public/images/pendulum.webp';
+
 export type Project = {
   slug: string;
   title: string;
@@ -52,8 +57,8 @@ export const projects: Project[] = [
     description: 'Một website giới thiệu bản thân và ghi lại quá trình thực hiện các dự án.',
     category: 'Phát triển web',
     tags: ['web', 'css'],
-    image: '/images/web.webp',
-    imageAlt: 'Minh họa bố cục một trang portfolio màu tím',
+    image: portfolioCover.src,
+    imageAlt: 'Minh họa portfolio tông xanh trên máy tính và điện thoại',
     featured: true,
     sections: [
       { title: 'Bài toán', body: 'Tập hợp phần giới thiệu, kỹ năng và dự án ở một địa chỉ để người xem dễ tìm thông tin và liên hệ.' },
@@ -68,8 +73,8 @@ export const projects: Project[] = [
     description: 'Trực quan hóa giá trị từ cảm biến nhiệt độ theo thời gian.',
     category: 'Dữ liệu cảm biến',
     tags: ['web', 'data'],
-    image: '/images/data.webp',
-    imageAlt: 'Minh họa biểu đồ nhiệt độ theo thời gian',
+    image: temperatureCover.src,
+    imageAlt: 'Biểu đồ nhiệt độ minh họa với một khoảng thiếu dữ liệu ở giữa',
     featured: true,
     sections: [
       { title: 'Bài toán', body: 'Một dãy số đo nhiệt độ khó đọc khi cần biết nhiệt độ thay đổi ở thời điểm nào. Biểu đồ đường giúp thấy xu hướng đó nhanh hơn.' },
@@ -83,8 +88,8 @@ export const projects: Project[] = [
     description: 'Phân tích dữ liệu đo và quan sát cường độ theo bước sóng.',
     category: 'Vật lý thực nghiệm',
     tags: ['python', 'data'],
-    image: '/images/spectrum.webp',
-    imageAlt: 'Minh họa các dải màu của phổ quang học',
+    image: spectrumCover.src,
+    imageAlt: 'Phổ quang học minh họa với các đỉnh cường độ và dải màu theo bước sóng',
     featured: true,
     sections: [
       { title: 'Bài toán', body: 'Biểu diễn phép đo dưới dạng đường phổ để quan sát các vùng cường độ cao và so sánh giữa những lần đo.' },
@@ -98,8 +103,8 @@ export const projects: Project[] = [
     description: 'Khảo sát chuyển động tuần hoàn bằng một mô hình vật lý đơn giản.',
     category: 'Mô phỏng vật lý',
     tags: ['python'],
-    image: '/images/pendulum.webp',
-    imageAlt: 'Minh họa quỹ đạo của con lắc đơn',
+    image: pendulumCover.src,
+    imageAlt: 'Sơ đồ quỹ đạo con lắc đơn và đồ thị góc lệch theo thời gian',
     featured: false,
     sections: [
       { title: 'Bài toán', body: 'Dùng mô hình con lắc đơn để tìm hiểu góc lệch biến thiên theo thời gian và mối liên hệ giữa chiều dài dây với chu kỳ.' },

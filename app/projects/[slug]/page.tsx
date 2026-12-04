@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ProjectContextLink } from '@/components/project-context-link';
 import { Button } from '@/components/ui/button';
-import { profile, projects, tagLabels } from '@/lib/content';
-import { projectsHref } from '@/lib/project-search';
+import { profile, projects, tagLabels, type Project } from '@/lib/content';
+import { normalizeProjectText, projectsHref } from '@/lib/project-filters';
+import { siteOpenGraph } from '@/lib/site';
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -31,52 +33,94 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     title: project.title,
     description: project.description,
     alternates: { canonical: url },
-    openGraph: { title, description: project.description, type: 'article', url, images },
+    openGraph: { ...siteOpenGraph, title, description: project.description, type: 'article', url, images },
     twitter: { card: 'summary_large_image', title, description: project.description, images },
   };
 }
 
+function articleSections(sections: Project['sections']) {
+  const ids = new Set<string>();
+
+  return sections.map((section) => {
+    const slug = normalizeProjectText(section.title).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'muc';
+    let id = slug;
+    for (let suffix = 2; ids.has(id); suffix += 1) id = `${slug}-${suffix}`;
+    ids.add(id);
+    return { ...section, id };
+  });
+}
+
+function relatedProjects(project: Project) {
+  return projects
+    .filter((candidate) => candidate.slug !== project.slug)
+    .map((candidate) => ({
+      project: candidate,
+      sharedTags: candidate.tags.filter((tag) => project.tags.includes(tag)).length,
+    }))
+    .sort((a, b) => b.sharedTags - a.sharedTags)
+    .filter(({ sharedTags }) => sharedTags > 0)
+    .slice(0, 2)
+    .map((match) => match.project);
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = await resolveProject(params);
-  const related = projects
-    .filter((candidate) => candidate.slug !== project.slug && candidate.tags.some((tag) => project.tags.includes(tag)))
-    .slice(0, 2);
+  const sections = articleSections(project.sections);
+  const related = relatedProjects(project);
 
   return (
-    <article className="shell section detail-article">
-      <div className="detail-intro">
-        <Link className="project-action" href="/projects">Tất cả dự án</Link>
+    <article className="shell section detail-article" aria-labelledby="detail-title">
+      <header className="detail-intro">
+        <ProjectContextLink className="project-action detail-back" href="/projects">Quay lại danh sách</ProjectContextLink>
         <p className="project-category">{project.category}</p>
-        <h1>{project.title}</h1>
+        <h1 id="detail-title">{project.title}</h1>
         <p>{project.description}</p>
         <ul className="tag-list" aria-label="Công nghệ">
           {project.tags.map((tag) => (
             <li key={tag}><Link className="tag" href={projectsHref(tag)}>{tagLabels[tag] ?? tag}</Link></li>
           ))}
         </ul>
-      </div>
-      <div className="project-image detail-image">
-        <Image fill src={project.image} alt={project.imageAlt} sizes="(max-width: 900px) 100vw, 900px" preload />
-      </div>
-      <div className="detail-copy">
-        {project.sections.map(({ title, body }) => (
-          <section key={title}>
-            <h2>{title}</h2>
-            <p>{body}</p>
-          </section>
-        ))}
-        {project.link && <Button asChild variant="secondary"><a href={project.link.url}>{project.link.label}</a></Button>}
-        {related.length > 0 && (
-          <section>
-            <h2>Dự án liên quan</h2>
-            <ul className="related-projects">
-              {related.map((item) => (
-                <li key={item.slug}><Link className="project-action" href={`/projects/${item.slug}`}>{item.title}</Link></li>
-              ))}
+      </header>
+      <figure className="detail-figure">
+        <div className="project-image detail-image">
+          <Image fill src={project.image} alt={project.imageAlt} sizes="(max-width: 1000px) 100vw, 1000px" preload />
+        </div>
+        <figcaption>Hình minh họa dự án</figcaption>
+      </figure>
+      <div className="detail-reading">
+        {sections.length > 1 && (
+          <nav className="detail-toc" aria-labelledby="detail-toc-title">
+            <p id="detail-toc-title">Nội dung bài viết</p>
+            <ul>
+              {sections.map(({ id, title }) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}
             </ul>
-          </section>
+          </nav>
         )}
+        <div className="detail-copy">
+          {sections.map(({ id, title, body }) => (
+            <section key={id} className="detail-section" id={id}>
+              <h2>{title}</h2>
+              <p>{body}</p>
+            </section>
+          ))}
+          {project.link && <Button asChild variant="secondary"><a href={project.link.url}>{project.link.label}</a></Button>}
+        </div>
       </div>
+      {related.length > 0 && (
+        <section className="detail-related" aria-labelledby="related-title">
+          <h2 id="related-title">Dự án liên quan</h2>
+          <ul className="detail-related-grid">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <ProjectContextLink className="detail-related-card" href={`/projects/${item.slug}`}>
+                  <span className="project-category" aria-hidden="true">{item.category}</span>
+                  <strong>{item.title}</strong>
+                </ProjectContextLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }

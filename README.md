@@ -35,6 +35,8 @@ npm start
 
 ## Cập nhật nội dung
 
+Font Geist được phục vụ từ chính website, gồm bộ ký tự tiếng Việt. Có thể đổi màu sáng/tối trong `app/site.css`. Tìm kiếm hỗ trợ tiếng Việt không dấu. Khi người xem mở một bài từ danh mục, nút quay lại khôi phục tag và từ khóa trong URL. Mỗi bài có mục lục dẫn tới từng phần và gợi ý dự án dựa trên tag chung.
+
 Sửa tên, tiểu sử, liên hệ, kỹ năng và danh mục trong `lib/content.ts`. Mỗi dự án có `slug` duy nhất và các mục nội dung trong `sections`. Đặt `featured: true` để hiện dự án ở trang chủ. Hình minh họa nằm trong `public/images/`. Dùng nội dung, ảnh và liên kết bạn có thể công khai khi deploy.
 
 ## Deploy Vercel

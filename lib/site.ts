@@ -1,3 +1,6 @@
+import { profile } from '@/lib/content';
+import heroImage from '@/public/images/hero.webp';
+
 function getSiteUrl(): URL {
   const configured = process.env.NEXT_PUBLIC_SITE_URL;
   const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -10,3 +13,10 @@ function getSiteUrl(): URL {
 }
 
 export const siteUrl = getSiteUrl();
+
+export const siteOpenGraph = {
+  type: 'website' as const,
+  locale: 'vi_VN',
+  siteName: `${profile.name} · Portfolio cá nhân`,
+  images: [{ url: heroImage.src, width: heroImage.width, height: heroImage.height, alt: 'Minh họa lăng kính dưới ánh sáng xanh' }],
+};

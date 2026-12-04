@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { profile } from '@/lib/content';
-import { siteUrl } from '@/lib/site';
+import { siteOpenGraph, siteUrl } from '@/lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -12,12 +12,9 @@ export const metadata: Metadata = {
   description: profile.intro,
   icons: { icon: '/favicon.svg' },
   openGraph: {
-    type: 'website',
-    locale: 'vi_VN',
-    siteName: `${profile.name} · Portfolio cá nhân`,
+    ...siteOpenGraph,
     title: `${profile.name} · Portfolio cá nhân`,
     description: profile.intro,
-    images: [{ url: '/images/hero.webp', alt: 'Minh họa portfolio của Phát' }],
   },
 };
 
