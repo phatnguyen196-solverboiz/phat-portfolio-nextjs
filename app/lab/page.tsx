@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { profile } from '@/lib/content';
 import { siteOpenGraph } from '@/lib/site';
 
-const title = 'Simulation Lab';
-const description = 'Interactive nonlinear simple pendulum simulation integrated in real time with React, TypeScript, and SVG.';
+const title = 'Signal Bench';
+const description = 'Three browser instruments built from first principles: an FFT spectrum analyzer with spectrogram, a series RLC network analyzer and a driven-pendulum phase-space plot.';
 
 export const metadata: Metadata = {
   title,
@@ -18,17 +18,18 @@ export const metadata: Metadata = {
 export default function LabPage() {
   return (
     <section className="shell section page-heading" aria-labelledby="lab-title">
-      <div className="catalog-heading" style={{ marginBottom: '1.75rem' }}>
-        <p className="project-category">Computational Physics & Web Interaction</p>
-        <h1 id="lab-title">Simple Pendulum Lab</h1>
+      <div className="catalog-heading lab-heading">
+        <p className="project-category">Computational physics · Signals · Electronics</p>
+        <h1 id="lab-title">Signal Bench</h1>
         <p>
-          Nonlinear pendulum ODE integrated in real time via RK2 midpoint integration with live SVG θ(t) angle plotting.
+          Three classic electronics-lab instruments rebuilt in TypeScript and Canvas 2D. Every trace is computed live
+          from the underlying equations, with no recorded data and no chart library.
         </p>
       </div>
       <PhysicsLab />
       <div className="hero-actions">
         <Button asChild><Link href="/projects">View Projects</Link></Button>
-        <Button asChild variant="secondary"><Link href="/about">About & Resume</Link></Button>
+        <Button asChild variant="secondary"><Link href="/about">About &amp; Resume</Link></Button>
       </div>
     </section>
   );

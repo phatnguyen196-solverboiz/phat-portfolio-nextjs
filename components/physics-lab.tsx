@@ -1,224 +1,64 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { PauseIcon, PlayIcon, ResetIcon } from '@/components/icons';
-import { Button } from '@/components/ui/button';
+import { useState } from 'react';
+import { PhaseSpace } from '@/components/lab/phase-space';
+import { RlcResonance } from '@/components/lab/rlc-resonance';
+import { SpectrumAnalyzer } from '@/components/lab/spectrum-analyzer';
 
-const GRAVITY = 9.81;
-const MAX_SAMPLES = 150;
+const INSTRUMENTS = [
+  {
+    id: 'spectrum',
+    channel: 'CH1',
+    name: 'Spectrum analyzer',
+    summary: 'A synthetic ESP32-style ADC stream at 1 kS/s: triggered scope trace, 512-point FFT with Hann or rectangular windowing, harmonic markers and a scrolling spectrogram.',
+  },
+  {
+    id: 'rlc',
+    channel: 'CH2',
+    name: 'RLC resonance',
+    summary: 'Series RLC network analyzer: Bode magnitude and phase of the capacitor voltage, measured −3 dB band and the analytic step response for each damping regime.',
+  },
+  {
+    id: 'phase',
+    channel: 'CH3',
+    name: 'Phase space',
+    summary: 'Damped, driven pendulum integrated with RK4. The phosphor trace shows the orbit in (θ, ω); amber Poincaré points sampled once per drive period reveal periodic orbits, period doubling and the strange attractor.',
+  },
+] as const;
 
-type SimState = { theta: number; omega: number; samples: number[] };
-
-function createInitialState(angleDeg: number): SimState {
-  const theta = (angleDeg * Math.PI) / 180;
-  return { theta, omega: 0, samples: Array<number>(MAX_SAMPLES).fill(theta) };
-}
+type InstrumentId = (typeof INSTRUMENTS)[number]['id'];
 
 export function PhysicsLab() {
-  const [length, setLength] = useState(1.5);
-  const [initialDeg, setInitialDeg] = useState(35);
-  const [damping, setDamping] = useState(0.03);
-  const [running, setRunning] = useState(true);
-  const [sim, setSim] = useState<SimState>(() => createInitialState(35));
-
-  const stateRef = useRef<SimState>(createInitialState(35));
-  const paramsRef = useRef({ length, damping });
-
-  useEffect(() => {
-    paramsRef.current = { length, damping };
-  }, [length, damping]);
-
-  useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      const id = window.setTimeout(() => setRunning(false), 0);
-      return () => window.clearTimeout(id);
-    }
-    return undefined;
-  }, []);
-
-  useEffect(() => {
-    if (!running) return undefined;
-
-    let frameId = 0;
-    let lastTime = performance.now();
-
-    function step(now: number) {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
-
-      const { length: len, damping: zeta } = paramsRef.current;
-      const w0 = Math.sqrt(GRAVITY / len);
-      const current = stateRef.current;
-      const accel = (th: number, om: number) => -(GRAVITY / len) * Math.sin(th) - 2 * zeta * w0 * om;
-
-      const k1Th = current.omega;
-      const k1Om = accel(current.theta, current.omega);
-      const midTh = current.theta + 0.5 * dt * k1Th;
-      const midOm = current.omega + 0.5 * dt * k1Om;
-      const k2Om = accel(midTh, midOm);
-
-      const nextTheta = current.theta + dt * midOm;
-      const nextOmega = current.omega + dt * k2Om;
-      const nextSamples = [...current.samples.slice(1), nextTheta];
-
-      stateRef.current = { theta: nextTheta, omega: nextOmega, samples: nextSamples };
-      setSim(stateRef.current);
-
-      frameId = requestAnimationFrame(step);
-    }
-
-    frameId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frameId);
-  }, [running]);
-
-  function resetSimulation(nextAngleDeg = initialDeg) {
-    const fresh = createInitialState(nextAngleDeg);
-    stateRef.current = fresh;
-    setSim(fresh);
-  }
-
-  const pivotX = 140;
-  const pivotY = 28;
-  const rodPx = 72 + ((length - 0.5) / 2.5) * 92;
-  const bobX = pivotX + rodPx * Math.sin(sim.theta);
-  const bobY = pivotY + rodPx * Math.cos(sim.theta);
-
-  const arcRadius = 38;
-  const arcEndX = pivotX + arcRadius * Math.sin(sim.theta);
-  const arcEndY = pivotY + arcRadius * Math.cos(sim.theta);
-  const sweepFlag = sim.theta >= 0 ? 0 : 1;
-
-  const plotWidth = 360;
-  const midY = 90;
-  const maxRad = (78 * Math.PI) / 180;
-  const wavePoints = sim.samples
-    .map((val, idx) => {
-      const x = (idx / (MAX_SAMPLES - 1)) * plotWidth;
-      const clamped = Math.max(-maxRad, Math.min(maxRad, val));
-      const y = midY - (clamped / maxRad) * (midY - 18);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(' ');
-
-  const thetaDeg = ((sim.theta * 180) / Math.PI).toFixed(1);
-  const period = (2 * Math.PI * Math.sqrt(length / GRAVITY)).toFixed(2);
-  const omegaStr = sim.omega.toFixed(2);
+  const [active, setActive] = useState<InstrumentId>('spectrum');
+  const current = INSTRUMENTS.find((item) => item.id === active) ?? INSTRUMENTS[0];
 
   return (
-    <div className="lab-card">
-      <div className="lab-visuals">
-        <div className="lab-stage">
-          <svg
-            className="lab-svg"
-            viewBox="0 0 280 240"
-            role="img"
-            aria-label={`Simple pendulum simulation at ${thetaDeg} degrees`}
-          >
-            <defs>
-              <radialGradient id="lab-bob-glow" cx="35%" cy="35%" r="65%">
-                <stop offset="0%" stopColor="var(--neon)" />
-                <stop offset="100%" stopColor="var(--accent)" />
-              </radialGradient>
-            </defs>
-            <line x1="60" y1={pivotY} x2="220" y2={pivotY} className="lab-support" />
-            <line x1={pivotX} y1={pivotY} x2={pivotX} y2="218" className="lab-equilibrium" />
-            {Math.abs(sim.theta) > 0.02 && (
-              <path
-                d={`M ${pivotX} ${pivotY + arcRadius} A ${arcRadius} ${arcRadius} 0 0 ${sweepFlag} ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}`}
-                className="lab-arc"
-              />
-            )}
-            <line x1={pivotX} y1={pivotY} x2={bobX} y2={bobY} className="lab-rod" />
-            <circle cx={pivotX} cy={pivotY} r="4.5" className="lab-pivot" />
-            <circle cx={bobX} cy={bobY} r="13" fill="url(#lab-bob-glow)" className="lab-bob" />
-          </svg>
+    <div className="bench">
+      <div className="bench-head">
+        <div className="bench-tabs" role="tablist" aria-label="Signal Bench instruments">
+          {INSTRUMENTS.map((item) => (
+            <button
+              key={item.id}
+              id={`bench-tab-${item.id}`}
+              type="button"
+              role="tab"
+              aria-selected={item.id === active}
+              aria-controls="bench-panel"
+              className="bench-tab"
+              onClick={() => setActive(item.id)}
+            >
+              <span className="bench-tab-channel">{item.channel}</span>
+              {item.name}
+            </button>
+          ))}
         </div>
-
-        <div className="lab-chart">
-          <div className="lab-chart-header">
-            <span>Angle plot θ(t)</span>
-            <span className="lab-mono">rad / recent samples</span>
-          </div>
-          <svg className="lab-wave-svg" viewBox="0 0 360 180" aria-hidden="true">
-            <line x1="0" y1="45" x2="360" y2="45" className="lab-grid" />
-            <line x1="0" y1="90" x2="360" y2="90" className="lab-zero-axis" />
-            <line x1="0" y1="135" x2="360" y2="135" className="lab-grid" />
-            <polyline points={wavePoints} className="lab-wave-line" />
-          </svg>
-          <div className="lab-telemetry">
-            <div className="lab-metric">
-              <span className="lab-metric-label">Period T</span>
-              <strong className="lab-mono">{period} s</strong>
-            </div>
-            <div className="lab-metric">
-              <span className="lab-metric-label">Angle θ(t)</span>
-              <strong className="lab-mono">{thetaDeg}°</strong>
-            </div>
-            <div className="lab-metric">
-              <span className="lab-metric-label">Angular velocity ω</span>
-              <strong className="lab-mono">{omegaStr} rad/s</strong>
-            </div>
-          </div>
-        </div>
+        <span className="bench-live" aria-hidden="true"><span />Live · computed in your browser</span>
       </div>
-
-      <div className="lab-controls">
-        <label className="lab-slider">
-          <span>
-            Length L <strong className="lab-mono">{length.toFixed(1)} m</strong>
-          </span>
-          <input
-            type="range"
-            min="0.5"
-            max="3.0"
-            step="0.1"
-            value={length}
-            onChange={(event) => setLength(Number(event.target.value))}
-          />
-        </label>
-
-        <label className="lab-slider">
-          <span>
-            Initial angle θ₀ <strong className="lab-mono">{initialDeg}°</strong>
-          </span>
-          <input
-            type="range"
-            min="10"
-            max="75"
-            step="1"
-            value={initialDeg}
-            onChange={(event) => {
-              const nextDeg = Number(event.target.value);
-              setInitialDeg(nextDeg);
-              resetSimulation(nextDeg);
-            }}
-          />
-        </label>
-
-        <label className="lab-slider">
-          <span>
-            Damping ζ <strong className="lab-mono">{damping.toFixed(2)}</strong>
-          </span>
-          <input
-            type="range"
-            min="0"
-            max="0.25"
-            step="0.01"
-            value={damping}
-            onChange={(event) => setDamping(Number(event.target.value))}
-          />
-        </label>
-
-        <div className="lab-buttons">
-          <Button type="button" onClick={() => setRunning((prev) => !prev)}>
-            {running ? <PauseIcon size={16} /> : <PlayIcon size={16} />}
-            {running ? 'Pause' : 'Run'}
-          </Button>
-          <Button type="button" variant="secondary" onClick={() => resetSimulation(initialDeg)}>
-            <ResetIcon size={16} />
-            Reset
-          </Button>
-        </div>
+      <p className="bench-summary">{current.summary}</p>
+      <div id="bench-panel" role="tabpanel" aria-labelledby={`bench-tab-${active}`} className="bench-panel">
+        {active === 'spectrum' && <SpectrumAnalyzer />}
+        {active === 'rlc' && <RlcResonance />}
+        {active === 'phase' && <PhaseSpace />}
       </div>
     </div>
   );

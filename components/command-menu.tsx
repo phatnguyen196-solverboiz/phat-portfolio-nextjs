@@ -104,9 +104,9 @@ export function CommandMenu() {
       {
         id: 'nav-lab',
         group: 'Navigation',
-        label: 'Simple Pendulum Lab',
+        label: 'Signal Bench Lab',
         hint: '/lab',
-        keywords: 'physics simulation lab pendulum',
+        keywords: 'physics simulation lab signal fft spectrum rlc resonance pendulum phase space chaos',
         icon: SparklesIcon,
         run: () => go('/lab'),
       },

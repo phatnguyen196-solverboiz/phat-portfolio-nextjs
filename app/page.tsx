@@ -1,23 +1,15 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ContactPanel } from '@/components/contact-panel';
 import { GitHubRepos } from '@/components/github-repos';
 import { ArrowRightIcon, DownloadIcon } from '@/components/icons';
+import { PrismHero } from '@/components/prism-hero';
 import { ProjectCard } from '@/components/project-card';
 import { Button } from '@/components/ui/button';
 import { profile, projects } from '@/lib/content';
-import heroImage from '@/public/images/hero.webp';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
-
-const heroSizes = [
-  '(max-width: 700px) calc(100vw - 2rem)',
-  // On tablets the 3:2 source must cover the 27rem-tall crop.
-  '(max-width: 850px) max(40.5rem, calc(85vw - 2.125rem))',
-  'min(calc(85vw - 3.4rem), 64.6rem)',
-].join(', ');
 
 const primaryFeaturedSizes = [
   '(max-width: 700px) calc(100vw - 2rem - 2px)',
@@ -73,7 +65,11 @@ export default function HomePage() {
           </dl>
         </div>
         <div className="hero-media">
-          <Image fill src={heroImage} alt="" loading="eager" fetchPriority="high" sizes={heroSizes} />
+          <PrismHero />
+          <noscript>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="prism-fallback" src="/images/hero.webp" alt="" />
+          </noscript>
         </div>
       </section>
       {featuredProjects.length > 0 && (
